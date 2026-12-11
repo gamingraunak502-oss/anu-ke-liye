@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anu ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffd1dc,#d9c5ff,#c5e8ff);
+ text-align:center;
+}
+.page{
+ display:none;
+ width:90%;
+ max-width:400px;
+ padding:30px 22px;
+ border-radius:25px;
+ background:#ffffffed;
+ box-shadow:0 10px 30px #5553;
+ animation:fade .5s;
+}
+.active{display:block}
+@keyframes fade{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.emoji{font-size:65px}
+h1{color:#e84393}
+p{color:#555;line-height:1.8;font-size:17px}
+button{
+ border:0;
+ padding:13px 22px;
+ margin:8px 4px;
+ border-radius:25px;
+ background:#e84393;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+button:hover{transform:scale(1.05)}
+.back{background:#777}
+#result{color:#e84393;font-weight:bold}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+ <div class="emoji">😂👋</div>
+ <h1>Oye Anu!</h1>
+ <p>
+ Sun na yaar!<br>
+ Kitna gussa karegi ab? 😂<br>
+ Ek baar meri poori baat toh sun le!
+ </p>
+ <p>Ek chhoti si baat hai ❤️</p>
+ <button onclick="show(2)">Achha Bata 😂 ➜</button>
+ <p>Page 1/3</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+ <div class="emoji">🤝🥹</div>
+ <h1>Anu Ek Baat!</h1>
+ <p>
+ Yaar, galti se Play Girl bol diya tha.<br>
+ Ab iska matlab ye thodi ki dosti khatam! 😂
+ </p>
+ <p>
+ Tu achhi dost hai meri.<br>
+ Tere saath masti karna aur baatein karna<br>
+ miss ho raha hai!
+ </p>
+ <button class="back" onclick="show(1)">⬅ Back</button>
+ <button onclick="show(3)">Aage Chal ➜</button>
+ <p>Page 2/3</p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+ <div class="emoji">🥳❤️</div>
+ <h1>Ab Maan Bhi Ja Anu!</h1>
+ <p>
+ Chal ab gussa chhod! 😂<br>
+ Pehle jaisi bakchodi shuru karte hain.<br>
+ Dosti mein itna gussa achha nahi! 🤝
+ </p>
+ <h3>Ab baat karegi ya nahi? 😁</h3>
+ <button onclick="yes()">Haan 😂</button>
+ <button onclick="no()">Nahi 😤</button>
+ <div id="result"></div>
+ <br>
+ <button class="back" onclick="show(2)">⬅ Back</button>
+ <p>Page 3/3</p>
+</div>
+
+<script>
+function show(n){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById('p'+n).classList.add('active');
+}
+function yes(){
+ document.getElementById('result').innerHTML=
+ "Are wah! 😂❤️ Chal ab dosti zindabad!";
+}
+function no(){
+ document.getElementById('result').innerHTML=
+ "Achha baba 😂 Jab mood ho tab baat kar lena. ❤️";
+}
+</script>
+</body>
+</html>
+
